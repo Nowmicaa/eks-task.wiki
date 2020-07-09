@@ -1,0 +1,108 @@
+## WHAT IS EKS?
+> Elastic Kubernetes is a service provided by the AWS to create and manage cluster(s) on the public cloud.They also provide provisions to use other AWS services as well,such as the load balancer,IAM and VPC.Here we are going to use the eksctl-the official CLI for managing the EKS services.W ecan automate the deployment,scale it and manage the containerized applications.They run it across multiple availability zones.
+
+### ![EKS](https://miro.medium.com/max/800/1*EW-5IJ3TJX1q8GnRNI_P-Q.jpeg)
+
+### INSTALLATION OF EKSCTL
+![eksctl](https://2.bp.blogspot.com/-R0ps4hxwdx8/XFuMFaG0xKI/AAAAAAAAMhE/1_rm3-Jh1UMo2l94A_HmU_IJecn6Z3NDwCLcBGAs/w1200-h630-p-k-no-nu/logo-eks-eksctl.png)
+> In order to install the eksctl on windows using Chocolatey run the command given below:
+`chocolatey install -y eksctl`
+
+> to upgrade the existing pack use the command
+`chocolatey upgrade -y eksctl`
+
+> to check whether eksctl is installed run the command
+`eksctl version`
+
+> At the same time install and config kubectl 
+
+***
+
+IT IS IMPORTANT TO CONFIGURE YOUR AWS ACCOUNT THROUGH THE CLI TO PERFORM THE FOLLOWING:
+
+    `aws configure`
+the above command helps instigating the configuration
+your prompt might look like the one shown below:
+
+    [profile adminuser]
+        aws_access_key_id = adminuser access key ID
+        aws_secret_access_key = adminuser secret access key
+        region = aws-region
+
+
+***
+
+### CREATING A CLUSTER
+  We could config a yml file to create a cluster as shown below:
+
+    apiVersion: eksctl.io/v1alpha5
+    kind: ClusterConfig
+
+    metadata:
+      name: taskcluster
+      region: ap-south-1
+
+    nodeGroups:
+      - name: ng-1
+        instanceType: t2.micro
+        desiredCapacity: 2
+        ssh:
+          publicKeyName: key
+  
+      - name: ng-2
+        instanceType: t3.small
+        desiredCapacity: 2
+    
+        ssh:
+          publicKeyName: key
+
+This process will take a little time.While it is being created one could observe the process in the CloudFormation tab in the AWS console.
+
+***
+
+
+### FARGATE CLUSTER AND ITS CREATION
+
+> With the help of Fargate we no longer have to choose server types and scale node groups.Each pod running on Fargate doesn"t share its resources or it"s network interface with any other pod.This service is available only in certain regions.
+
+![fargate](https://d1.awsstatic.com/re19/FargateonEKS/Product-Page-Diagram_Fargate@2x.a20fb2b15c2aebeda3a44dbbb0b10b82fb89aa6a.png)
+
+> now let's look at an example where we are going to create a nodegroup and two fargate profiles with specified namespaces using the config file.
+
+    apiVersion: eksctl.io/v1alpha5
+    kind: ClusterConfig
+
+    metadata:
+      name: fargate-cluster
+      region: ap-south-1
+
+    nodeGroups:
+      - name: ng-1
+        instanceType: t2.micro
+        desiredCapacity: 1
+
+    fargateProfiles:
+      - name: fp-default
+        selectors:
+          - namespace: default
+          - namespace: kube-system
+      - name: fp-dev
+        selectors:
+          - namespace: dev
+            labels:
+              env: dev
+              checks: passed
+
+
+***
+
+
+After creating the cluster we could access the containers using kubectl.Update the kubernetes config file (sometimes it is done automatically).If not you can do it with the help of the following command.
+    aws eks update-kubeconfig --name taskcluster
+
+after this we could run kubectl commands and deploy,create pods.For example,if we have a need to deploy a website and make it public we could do the following.,
+`kubectl get pods #to check the no.of pods running
+`
+
+
+`kubectl create deployment --name <nameyouwant>  --image=imagename`
