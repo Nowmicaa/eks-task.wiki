@@ -89,6 +89,7 @@ When a cluster is being created an EBS is attatched to the cluster automatically
 
 
 ***
+![efs](https://images.app.goo.gl/RVLQ8vpLh1Fncn5A7)
 
 Create a file system with help of the following command as an example.,
 
@@ -96,6 +97,9 @@ Create a file system with help of the following command as an example.,
 
 
 Now it is time to map the file using efs provisioner,create Persistant volume and a PVC
+
+![provisioner](https://images.app.goo.gl/Ay3noueWnaAGJidd6)
+
 use the following command as examples and make your own;
 
     apiVersion: v1
