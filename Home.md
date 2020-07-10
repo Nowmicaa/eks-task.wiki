@@ -94,6 +94,7 @@ Create a file system with help of the following command as an example.,
 
     aws efs create-file-system --encrypted --tags myfile --cli-input-yaml --performance-mode generalpurpose
 
+
 Now it is time to map the file using efs provisioner,create Persistant volume and a PVC
 use the following command as examples and make your own;
 
@@ -168,7 +169,8 @@ use the following command as examples and make your own;
 
 
 ***
-dont forget to expose the website deployed
+
+Dont forget to expose the website deployed.Configure the website according to the use.
 
 ### FARGATE CLUSTER AND ITS CREATION
 
@@ -205,4 +207,4 @@ dont forget to expose the website deployed
 
 ***
 
-
+This task was assigned by Mr.Vimal Daga for the completion of the EKS training.I am duty bound to thank him and the LinuxWorld Informatics team for this oppurtuniy to develop the ourselves.
