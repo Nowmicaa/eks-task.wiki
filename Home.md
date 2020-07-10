@@ -59,6 +59,17 @@ your prompt might look like the one shown below:
 This process will take a little time.While it is being created one could observe the process in the CloudFormation tab in the AWS console.
 
 ***
+After creating the cluster we could access the containers using kubectl.Update the kubernetes config file (sometimes it is done automatically).If not you can do it with the help of the following command.
+    aws eks update-kubeconfig --name taskcluster
+
+after this we could run kubectl commands and deploy,create pods.For example,if we have a need to deploy a website and make it public we could do the following.,
+`kubectl get pods #to check the no.of pods running
+`
+
+
+`kubectl create deployment --name <nameyouwant>  --image=imagename   #to create/deploy a pod`
+
+When a cluster is being created an EBS is attatched to the cluster automatically,
 
 
 ### FARGATE CLUSTER AND ITS CREATION
@@ -97,12 +108,3 @@ This process will take a little time.While it is being created one could observe
 ***
 
 
-After creating the cluster we could access the containers using kubectl.Update the kubernetes config file (sometimes it is done automatically).If not you can do it with the help of the following command.
-    aws eks update-kubeconfig --name taskcluster
-
-after this we could run kubectl commands and deploy,create pods.For example,if we have a need to deploy a website and make it public we could do the following.,
-`kubectl get pods #to check the no.of pods running
-`
-
-
-`kubectl create deployment --name <nameyouwant>  --image=imagename`
